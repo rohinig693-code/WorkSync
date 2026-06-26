@@ -1,0 +1,222 @@
+/* Google Font */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+:root {
+  --primary: #4f46e5;
+  --secondary: #7c3aed;
+  --background: #020617;
+  --surface: rgba(255, 255, 255, 0.08);
+  --text: #ffffff;
+  --text-light: #cbd5e1;
+  --border: rgba(255, 255, 255, 0.15);
+  --radius: 12px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Reset */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Background */
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, #4338ca, transparent 40%),
+    radial-gradient(circle at bottom right, #ec4899, transparent 35%),
+    #020617;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(white 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: .15;
+  pointer-events: none;
+}
+
+/* Root */
+
+#root {
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Heading */
+
+h1 {
+  color: greenyellow;
+  font-size: 60px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+h3 {
+  color: white;
+  font-size: 20px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+h4 {
+  color: gold;
+  font-size: 30px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+p {
+  color: #cbd5e1;
+  text-align: center;
+  margin-bottom: 35px;
+  font-size: 18px;
+}
+
+/* Form */
+
+.task-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+}
+
+/* Input + Button */
+
+#inp {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+}
+
+#inp input {
+  width: 420px;
+  height: 50px;
+  border-radius: 12px;
+  border: none;
+  padding: 0 15px;
+  font-size: 16px;
+}
+
+#inp input:focus {
+  outline: 2px solid var(--primary);
+}
+
+#inp button {
+  height: 50px;
+  padding: 0 25px;
+  border: none;
+  border-radius: 12px;
+  background: var(--primary);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+#inp button:hover {
+  background: #3730a3;
+}
+
+/* Dropdowns */
+
+#btns {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+}
+
+#btns select {
+  width: 170px;
+  height: 45px;
+  border-radius: 10px;
+  border: none;
+  padding: 0 12px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* Task Cards */
+
+.task-list {
+  width: 700px;
+  margin-top: 35px;
+}
+
+.task-card {
+  background: rgba(255,255,255,.08);
+  backdrop-filter: blur(15px);
+  color: white;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 15px;
+  padding: 18px;
+  margin-bottom: 15px;
+  box-shadow: var(--shadow);
+}
+
+/* Footer */
+
+footer {
+  margin-top: 30px;
+  color: white;
+}
+
+/* Responsive */
+
+@media (max-width:768px) {
+
+  h1 {
+    font-size: 42px;
+  }
+
+  #inp {
+    flex-direction: column;
+  }
+
+  #inp input {
+    width: 100%;
+  }
+
+  #inp button {
+    width: 100%;
+  }
+
+  #btns {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #btns select {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .task-list {
+    width: 100%;
+  }
+}
+.work-box {
+    width: 850px;
+    max-width: 100%;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px);
+    border: 3px solid rgba(255,255,255,0.15);
+    border-radius: 50px;
+    padding: 35px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.35);
+}
