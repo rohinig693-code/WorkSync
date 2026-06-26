@@ -3,8 +3,8 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "homepage": "https://github.com/rohinig693-code/WorkSync.git",
-    "scripts": {
+  "homepage": "https://rohinig693-code.github.io/WorkSync",
+  "scripts": {
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
