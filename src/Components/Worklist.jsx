@@ -8,18 +8,31 @@ export default function TaskList({tasks, updateTask, deleteTask}) {
   return (
     <ul className='task-list'>
         {tasks.map((task, index)=>(
-            <li key={index} className= {task.completed ? 'completed': ''}>
-                <div>
-                    <span>{task.text}</span>
-                    <small>({task.priority}, {task.category})</small>
-                </div>
+            <li className={`task-card ${task.completed ? "completed" : ""}`}>
 
-                <div>
-                    <button onClick={()=>toggleComplete(index)}
-                    >{task.completed ? "Undo" : "Complete"}</button>
-                    <button onClick={()=>deleteTask(index)}>Delete</button>
-                </div>
-            </li>
+<div className="task-info">
+
+<h3>{task.text}</h3>
+
+<span>{task.priority}</span>
+
+<span>{task.category}</span>
+
+</div>
+
+<div className="actions">
+
+<button onClick={()=>toggleComplete(index)}>
+{task.completed ? "Undo" : "Complete"}
+</button>
+
+<button onClick={()=>deleteTask(index)}>
+Delete
+</button>
+
+</div>
+
+</li>
         ))}
     </ul>
   )

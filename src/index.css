@@ -85,138 +85,145 @@ p {
 
 /* Form */
 
+/* ===========================
+   Task Form Glass Card
+=========================== */
+
 .task-form {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 18px;
   width: 100%;
+  max-width: 780px;
+  margin: 30px auto;
+
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 25px;
+
+  padding: 25px;
+
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.15);
 }
 
-/* Input + Button */
+/* ===========================
+   Top Row
+=========================== */
 
-#inp {
+.top-row {
   display: flex;
-  justify-content: center;
-  align-items: center;
   gap: 15px;
-  width: 100%;
+  margin-bottom: 18px;
 }
 
-#inp input {
-  width: 420px;
-  height: 50px;
-  border-radius: 12px;
-  border: none;
-  padding: 0 15px;
-  font-size: 16px;
-}
+.top-row input {
+  flex: 1;
+  height: 55px;
 
-#inp input:focus {
-  outline: 2px solid var(--primary);
-}
-
-#inp button {
-  height: 50px;
-  padding: 0 25px;
-  border: none;
-  border-radius: 12px;
-  background: var(--primary);
+  background: rgba(255,255,255,0.08);
   color: white;
+
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 14px;
+
+  padding: 0 18px;
   font-size: 16px;
+}
+
+.top-row input::placeholder {
+  color: #cfcfe6;
+}
+
+.top-row input:focus {
+  outline: none;
+  border-color: #9d6cff;
+}
+
+/* ===========================
+   Add Button
+=========================== */
+
+.top-row button {
+  width: 170px;
+  height: 55px;
+
+  border: none;
+  border-radius: 14px;
+
+  background: linear-gradient(90deg,#9b6dff,#6d8cff);
+  color: white;
+
+  font-size: 16px;
+  font-weight: 600;
+
   cursor: pointer;
   transition: .3s;
 }
 
-#inp button:hover {
-  background: #3730a3;
+.top-row button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(140,90,255,.35);
 }
 
-/* Dropdowns */
+/* ===========================
+   Bottom Row
+=========================== */
 
-#btns {
+.bottom-row {
   display: flex;
-  justify-content: center;
-  gap: 20px;
-  width: 100%;
+  gap: 15px;
 }
 
-#btns select {
-  width: 170px;
-  height: 45px;
-  border-radius: 10px;
-  border: none;
-  padding: 0 12px;
+.bottom-row select,
+.bottom-row input {
+  flex: 1;
+  height: 50px;
+
+  background: rgba(255,255,255,.08);
+  color: white;
+
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 12px;
+
+  padding: 0 15px;
   font-size: 15px;
+}
+
+/* Dropdown Options */
+
+.bottom-row option {
+  background: #24243a;
+  color: white;
+}
+
+.bottom-row select:focus,
+.bottom-row input:focus {
+  outline: none;
+  border-color: #9b6dff;
+}
+
+/* Calendar Icon */
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
   cursor: pointer;
 }
 
-/* Task Cards */
+/* ===========================
+   Responsive
+=========================== */
 
-.task-list {
-  width: 700px;
-  margin-top: 35px;
+@media(max-width:768px){
+
+.top-row,
+.bottom-row{
+flex-direction:column;
 }
 
-.task-card {
-  background: rgba(255,255,255,.08);
-  backdrop-filter: blur(15px);
-  color: white;
-  border: 1px solid rgba(255,255,255,.15);
-  border-radius: 15px;
-  padding: 18px;
-  margin-bottom: 15px;
-  box-shadow: var(--shadow);
+.top-row button{
+width:100%;
 }
 
-/* Footer */
-
-footer {
-  margin-top: 30px;
-  color: white;
-}
-
-/* Responsive */
-
-@media (max-width:768px) {
-
-  h1 {
-    font-size: 42px;
-  }
-
-  #inp {
-    flex-direction: column;
-  }
-
-  #inp input {
-    width: 100%;
-  }
-
-  #inp button {
-    width: 100%;
-  }
-
-  #btns {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  #btns select {
-    width: 100%;
-    max-width: 320px;
-  }
-
-  .task-list {
-    width: 100%;
-  }
-}
-.work-box {
-    width: 850px;
-    max-width: 100%;
-    background: rgba(255,255,255,0.08);
-    backdrop-filter: blur(20px);
-    border: 3px solid rgba(255,255,255,0.15);
-    border-radius: 50px;
-    padding: 35px;
-    box-shadow: 0 15px 40px rgba(0,0,0,.35);
 }

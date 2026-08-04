@@ -6,11 +6,13 @@ import Progresstracker from './Components/Progresstracker'
 
 
 export default function App() {
-  const[tasks, setTasks] = useState([]);
-
-  useEffect(() => {
-    localStorage.setItem("tasks", JSON.stringify(tasks))
-  });
+  const [tasks, setTasks] = useState(() => {
+  const saved = localStorage.getItem("tasks");
+  return saved ? JSON.parse(saved) : [];
+});
+ useEffect(() => {
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+}, [tasks]);
   const addTask = (task) => {
     setTasks([...tasks,task])
 
@@ -29,9 +31,12 @@ export default function App() {
     setTasks([]);
   }
   return (
-    <div>
-      <h1>WorkSync</h1>
-      <h4><i>The friendly Task Manager</i></h4>
+  <div className="work-box">
+
+  <div className="title">
+    <h1>Work Sync</h1>
+    <p>The Friendly Task Manager</p>
+  </div>
       <div className='work-box'><h3><Workform addTask={addTask}/>
       <Worklist tasks = {tasks} 
        updateTask = {updateTask} 
